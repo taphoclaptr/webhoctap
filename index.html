@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gần tết rồi !!</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23C71585'/><text x='50' y='70' font-size='70' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>G</text></svg>">
+    <link rel="stylesheet" href="assets/main.css">
+</head>
+<body>
+    <!-- Trang đăng nhập -->
+    <div class="login-page" id="loginPage" style="display: none;">
+        <div class="invitation-card">
+            <div class="card-header">
+                <h1>🎉 Thiệp Mời Năm Mới 🎉</h1>
+            </div>
+            
+            <div class="card-content">
+                <p class="invitation-text">Chào mừng quay trở lại</p>
+                <p class="invitation-subtext">Đăng nhập để tiếp tục</p>
+            </div>
+
+            <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Nhập email của bạn" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
+                </div>
+                <button type="submit" class="login-btn">🎊 Đăng Nhập 🎊</button>
+                <p class="form-message" id="loginMessage"></p>
+            </form>
+
+            <div class="form-footer">
+                <p>Chưa có tài khoản? <a href="#" onclick="goToRegister(event)">Đăng ký ngay</a></p>
+            </div>
+
+            <div class="card-footer">
+                <p>Năm mới - Khởi đầu tươi sáng</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang đăng ký -->
+    <div class="register-page" id="registerPage">
+        <div class="invitation-card">
+            <div class="card-header">
+                <h1>🎉 Thiệp Mời Năm Mới 🎉</h1>
+            </div>
+            
+            <div class="card-content">
+                <p class="invitation-text">Gia nhập lễ hội</p>
+                <p class="invitation-subtext">Đăng ký tài khoản mới</p>
+            </div>
+
+            <form class="register-form" id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <input type="text" id="registerName" placeholder="Nhập tên của bạn" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="registerEmail" placeholder="Nhập email của bạn" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerPassword" placeholder="Nhập mật khẩu" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerPasswordConfirm" placeholder="Xác nhận mật khẩu" required>
+                </div>
+                <button type="submit" class="login-btn">✍️ Đăng Ký 🎉</button>
+                <p class="form-message" id="registerMessage"></p>
+            </form>
+
+            <div class="form-footer">
+                <p>Đã có tài khoản? <a href="#" onclick="goToLogin(event)">Đăng nhập tại đây</a></p>
+            </div>
+
+            <div class="card-footer">
+                <p>Năm mới - Khởi đầu tươi sáng</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang Coming Soon -->
+    <div class="coming-soon-page" id="comingSoonPage" style="display: none;">
+        <div class="coming-soon-content">
+            <h1>🚀 Coming Soon</h1>
+            <p>Tính năng này sẽ sớm được ra mắt!</p>
+            <button class="back-btn" onclick="hideComingSoon()">← Quay Lại</button>
+        </div>
+    </div>
+
+    <!-- Trang Xổ số mùng 1 -->
+    <div class="lottery-page" id="lotteryPage" style="display: none;">
+        <div class="lottery-container">
+            <div class="lottery-content">
+                <h1>🎰 Xổ Số Mùng 1 🎰</h1>
+                <p class="lottery-subtitle">Nhận lộc từ số xế chiều</p>
+                
+                <div class="lottery-result" id="lotteryResult">
+                    <p id="resultText">Chọn số của bạn</p>
+                    <div class="lottery-number" id="lotteryNumber">?</div>
+                </div>
+
+                <button class="lottery-btn" id="lotteryBtn" onclick="getLottery()">🍀 Nhận Lộc 🍀</button>
+                
+                <div class="lottery-history">
+                    <h3>Hãy chờ mùng 1 vào nhận quà nếu bạn trúng thưởng</h3>
+                    <div id="historyList" class="history-list">
+                        <p style="color: #999;">Chưa có kết quả</p>
+                    </div>
+                </div>
+
+                <button class="back-btn" onclick="hideLottery()">← Quay Lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang chúc mừng chính -->
+    <div class="main-content" id="mainContent" style="display: none;">
+        <div class="background">
+            <div class="snowflakes" id="snowflakes"></div>
+        </div>
+
+        <!-- Trang trí bên trái -->
+        <div class="decoration left-decoration">
+            <div class="decoration-item">🏮</div>
+            <div class="decoration-item">🌸</div>
+            <div class="decoration-item">🧧</div>
+            <div class="decoration-item">🌸</div>
+            <div class="decoration-item">🏮</div>
+        </div>
+
+        <!-- Trang trí bên phải -->
+        <div class="decoration right-decoration">
+            <div class="decoration-item">🏮</div>
+            <div class="decoration-item">🌸</div>
+            <div class="decoration-item">🧧</div>
+            <div class="decoration-item">🌸</div>
+            <div class="decoration-item">🏮</div>
+        </div>
+
+        <div class="container">
+            <h1 class="main-title" style="display: none;">Chúc Mừng Năm Mới</h1>
+            <p class="subtitle" style="display: none;">2026</p>
+            
+            <div class="card">
+                <p class="greeting-text">Xin chào <span id="guestName">bạn</span></p>
+                <p class="countdown-title">Countdown Tết Bính Ngọ 2026</p>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span id="days">0</span>
+                        <p>Ngày</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">0</span>
+                        <p>Giờ</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">0</span>
+                        <p>Phút</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">0</span>
+                        <p>Giây</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wishes">
+                <div class="wish-item" onclick="showComingSoon()">
+                    <span class="emoji">🎮</span>
+                    <p>Tài Xĩu fifai</p>
+                </div>
+                <div class="wish-item" onclick="showComingSoon()">
+                    <span class="emoji">📚</span>
+                    <p>Đoán điểm thi tốt nghiệp 100% đúng</p>
+                </div>
+                <div class="wish-item" onclick="showComingSoon()">
+                    <span class="emoji">💫</span>
+                    <p>Thầy bói tình duyên sự nghiệp để sau</p>
+                </div>
+                <div class="wish-item" onclick="showLottery()">
+                    <span class="emoji">🎰</span>
+                    <p>Xổ số mùng 1</p>
+                </div>
+            </div>
+
+            <button class="celebration-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Đêm 29 ta lại gặp nhau</button>
+            
+            <button class="logout-btn" onclick="handleLogout()">🚪 Đăng Xuất</button>
+        </div>
+    </div>
+
+    <script>
+        // Khởi tạo danh sách người dùng
+        function initUsers() {
+            if (!localStorage.getItem('users')) {
+                localStorage.setItem('users', JSON.stringify([]));
+            }
+        }
+
+        // Chuyển đến trang đăng nhập
+        function goToLogin(event) {
+            event.preventDefault();
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginMessage').textContent = '';
+        }
+
+        // Chuyển đến trang đăng ký
+        function goToRegister(event) {
+            event.preventDefault();
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'block';
+            document.getElementById('registerForm').reset();
+            document.getElementById('registerMessage').textContent = '';
+        }
+
+        // Xử lý đăng ký
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            const messageEl = document.getElementById('registerMessage');
+
+            // Kiểm tra mật khẩu
+            if (password !== passwordConfirm) {
+                messageEl.textContent = '❌ Mật khẩu không trùng khớp!';
+                messageEl.style.color = '#ff6b6b';
+                return;
+            }
+
+            // Kiểm tra email đã tồn tại
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.some(u => u.email === email)) {
+                messageEl.textContent = '❌ Email này đã được đăng ký!';
+                messageEl.style.color = '#ff6b6b';
+                return;
+            }
+
+            // Lưu người dùng mới
+            users.push({ name, email, password });
+            localStorage.setItem('users', JSON.stringify(users));
+
+            messageEl.textContent = '✅ Đăng ký thành công! Chuyển sang đăng nhập...';
+            messageEl.style.color = '#51cf66';
+
+            // Reset form
+            document.getElementById('registerForm').reset();
+
+            // Chuyển sang trang đăng nhập sau 1.5 giây
+            setTimeout(() => {
+                goToLogin({ preventDefault: () => {} });
+            }, 1500);
+        }
+
+        // Xử lý đăng nhập
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const messageEl = document.getElementById('loginMessage');
+
+            // Tìm người dùng
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                messageEl.textContent = '❌ Email hoặc mật khẩu không đúng!';
+                messageEl.style.color = '#ff6b6b';
+                return;
+            }
+
+            // Đăng nhập thành công
+            localStorage.setItem('userName', user.name);
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('isLoggedIn', 'true');
+
+            messageEl.textContent = '✅ Đăng nhập thành công!';
+            messageEl.style.color = '#51cf66';
+
+            // Ẩn trang đăng nhập, hiển thị trang chính
+            setTimeout(() => {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('registerPage').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('guestName').textContent = user.name;
+                startCountdown();
+                createSnowflakes();
+            }, 800);
+        }
+
+        // Xử lý thoát
+        function handleLogout() {
+            if (confirm('Bạn chắc chắn muốn thoát?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                location.reload();
+            }
+        }
+
+        // Hiển thị Coming Soon
+        function showComingSoon() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('comingSoonPage').style.display = 'flex';
+        }
+
+        // Ẩn Coming Soon
+        function hideComingSoon() {
+            document.getElementById('comingSoonPage').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+        }
+
+        // Hiển thị trang Xổ số
+        function showLottery() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('lotteryPage').style.display = 'flex';
+            
+            // Kiểm tra xem tài khoản đã chọn số chưa
+            const userName = localStorage.getItem('userName');
+            const userNumber = localStorage.getItem(`lottery_${userName}`);
+            
+            if (userNumber) {
+                // Đã chọn rồi, hiển thị số cũ
+                document.getElementById('lotteryNumber').textContent = userNumber;
+                document.getElementById('resultText').textContent = '✅ Số của bạn đã lưu';
+                document.getElementById('lotteryBtn').textContent = '✅ Đã chọn';
+                document.getElementById('lotteryBtn').disabled = true;
+                document.getElementById('lotteryBtn').style.opacity = '0.5';
+                document.getElementById('lotteryBtn').style.cursor = 'not-allowed';
+            } else {
+                // Chưa chọn, reset
+                document.getElementById('lotteryNumber').textContent = '?';
+                document.getElementById('resultText').textContent = 'Chọn số của bạn';
+                document.getElementById('lotteryBtn').textContent = '🍀 Nhận Lộc 🍀';
+                document.getElementById('lotteryBtn').disabled = false;
+                document.getElementById('lotteryBtn').style.opacity = '1';
+                document.getElementById('lotteryBtn').style.cursor = 'pointer';
+            }
+        }
+
+        // Ẩn trang Xổ số
+        function hideLottery() {
+            document.getElementById('lotteryPage').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+        }
+
+        // Random số từ 1 đến 99 (không trùng)
+        function getLottery() {
+            const userName = localStorage.getItem('userName');
+            const existingNumber = localStorage.getItem(`lottery_${userName}`);
+            
+            // Nếu đã chọn rồi, ko cho chọn nữa
+            if (existingNumber) {
+                alert('Bạn đã chọn số rồi! Không thể thay đổi.');
+                return;
+            }
+            
+            // Lấy danh sách số đã được chọn
+            let usedNumbers = JSON.parse(localStorage.getItem('usedNumbers') || '[]');
+            
+            // Random số chưa bị chọn
+            let number;
+            let attempts = 0;
+            do {
+                number = Math.floor(Math.random() * 99) + 1;
+                attempts++;
+                if (attempts > 100) {
+                    alert('Hết số để chọn! Tất cả số từ 1-99 đã được chọn.');
+                    return;
+                }
+            } while (usedNumbers.includes(number));
+            
+            const numberDisplay = document.getElementById('lotteryNumber');
+            const resultDiv = document.getElementById('lotteryResult');
+            
+            // Hiệu ứng lăn số
+            let current = 0;
+            const interval = setInterval(() => {
+                current = Math.floor(Math.random() * 99) + 1;
+                numberDisplay.textContent = current;
+            }, 50);
+
+            // Dừng sau 1 giây
+            setTimeout(() => {
+                clearInterval(interval);
+                numberDisplay.textContent = number;
+                numberDisplay.classList.add('lucky-number');
+                
+                // Lưu số vào localStorage
+                localStorage.setItem(`lottery_${userName}`, number);
+                
+                // Thêm vào danh sách số đã được chọn
+                usedNumbers.push(number);
+                localStorage.setItem('usedNumbers', JSON.stringify(usedNumbers));
+                
+                // Cập nhật text
+                document.getElementById('resultText').textContent = '✅ Số của bạn đã lưu';
+                document.getElementById('lotteryBtn').textContent = '✅ Đã chọn';
+                document.getElementById('lotteryBtn').disabled = true;
+                document.getElementById('lotteryBtn').style.opacity = '0.5';
+                document.getElementById('lotteryBtn').style.cursor = 'not-allowed';
+                
+                // Hiệu ứng
+                resultDiv.classList.add('show-result');
+                setTimeout(() => {
+                    resultDiv.classList.remove('show-result');
+                }, 500);
+            }, 1000);
+        }
+
+        // Tạo hoa mai rơi
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakes');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '🌸';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animation = `fall ${4 + Math.random() * 5}s linear infinite`;
+                snowflake.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(snowflake);
+            }
+        }
+
+        // Tính số ngày đến Tết Bính Ngọ 2026
+        function calculateDaysToTet() {
+            const tetDate = new Date(2026, 1, 17, 0, 0, 0); // 17/02/2026 00:00:00
+            const now = new Date();
+            
+            const diffTime = tetDate - now;
+            
+            if (diffTime <= 0) {
+                document.getElementById('days').textContent = '0';
+                document.getElementById('hours').textContent = '0';
+                document.getElementById('minutes').textContent = '0';
+                document.getElementById('seconds').textContent = '0';
+                return;
+            }
+            
+            const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diffTime % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Bắt đầu countdown thực tế
+        function startCountdown() {
+            calculateDaysToTet();
+            setInterval(calculateDaysToTet, 1000); // Cập nhật mỗi giây
+        }
+
+        // Hiệu ứng bắn pháo hoa
+        function celebrate() {
+            const btn = document.querySelector('.celebration-btn');
+            btn.textContent = '🎊🎊🎊';
+            
+            // Tạo các hạt pháo hoa
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.innerHTML = ['🎉', '🎊', '🎈', '⭐'][Math.floor(Math.random() * 4)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 50 + '%';
+                confetti.style.animation = `confetti-fall ${2 + Math.random() * 1}s linear forwards`;
+                document.body.appendChild(confetti);
+            }
+
+            setTimeout(() => {
+                btn.textContent = '🎆 Bắn Pháo Hoa 🎆';
+            }, 2000);
+        }
+
+        // Kiểm tra nếu đã đăng nhập trước đó
+        window.addEventListener('load', function() {
+            initUsers();
+            
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                const name = localStorage.getItem('userName');
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('registerPage').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('guestName').textContent = name;
+                startCountdown();
+                createSnowflakes();
+            } else {
+                // Hiện trang đăng ký
+                document.getElementById('registerPage').style.display = 'block';
+                document.getElementById('loginPage').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
