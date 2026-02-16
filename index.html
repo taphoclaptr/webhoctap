@@ -66,6 +66,7 @@
                 <div class="form-group">
                     <input type="password" id="registerPasswordConfirm" placeholder="Xác nhận mật khẩu" required>
                 </div>
+                <!-- Vai trò mặc định: staff (bỏ chọn vai trò tại đăng ký) -->
                 <button type="submit" class="login-btn">✍️ Đăng Ký 🎉</button>
                 <p class="form-message" id="registerMessage"></p>
             </form>
@@ -111,6 +112,107 @@
                 </div>
 
                 <button class="back-btn" onclick="hideLottery()">← Quay Lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang Tài Xỉu -->
+    <div class="tixiu-page" id="tixiuPage" style="display: none;">
+        <div class="tixiu-container">
+            <div class="tixiu-header">
+                <h1>🎲 Tài Xỉu Thần Tài 🎲</h1>
+                <button class="back-btn" onclick="hideTixiu()">← Quay Lại</button>
+            </div>
+
+            <div class="tixiu-body">
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <p style="font-size: 0.9em; color: #666;">Đặt cược bằng <span style="color: #f093fb; font-weight: bold;">✨ Điểm May Mắn ✨</span></p>
+                </div>
+
+                <p style="text-align: center; margin: 10px 0;">
+                    💰 Điểm của bạn: <strong id="tixiuPoints" style="color: #667eea; font-size: 1.2em;">0</strong> điểm
+                </p>
+                <p style="text-align: center; margin: 10px 0;">
+                    🏪 Điểm nhà cái: <strong id="housePoints" style="color: #f5576c; font-size: 1.2em;">0</strong> điểm
+                </p>
+
+                <div class="bet-controls">
+                    <label>🎯 Chọn số tiền cược:</label>
+                    <div class="bet-buttons">
+                        <button onclick="setBet(1)">1 ✨</button>
+                        <button onclick="setBet(5)">5 ✨</button>
+                        <button onclick="setBet(10)">10 ✨</button>
+                    </div>
+                    <p style="margin-top: 10px; color: #555;">Hoặc nhập khác: <input id="customBet" type="number" min="1" value="1" style="width:80px"></p>
+                </div>
+
+                <div class="choice-controls">
+                    <label>🎰 Chọn: Tài (≥12) hay Xỉu (≤11)?</label>
+                    <button onclick="playTixiu('tai')">🍀 TÀI 🍀</button>
+                    <button onclick="playTixiu('xiu')">⭐ XỈU ⭐</button>
+                </div>
+
+                <!-- Khu vực hiển thị xúc xắc -->
+                <div class="dice-area">
+                    <p style="text-align: center; font-weight: bold; color: #555; margin-bottom: 12px;">🎲 KẾT QUẢ XÚC XẮC 🎲</p>
+                    <div class="dice-container">
+                        <div class="dice" id="dice1">
+                            <div class="dice-face active" data-value="1">●</div>
+                            <div class="dice-face" data-value="2">● ●</div>
+                            <div class="dice-face" data-value="3">● ● ●</div>
+                            <div class="dice-face" data-value="4">● ● ● ●</div>
+                            <div class="dice-face" data-value="5">● ● ● ● ●</div>
+                            <div class="dice-face" data-value="6">● ● ● ● ● ●</div>
+                        </div>
+                        <div class="dice" id="dice2">
+                            <div class="dice-face active" data-value="1">●</div>
+                            <div class="dice-face" data-value="2">● ●</div>
+                            <div class="dice-face" data-value="3">● ● ●</div>
+                            <div class="dice-face" data-value="4">● ● ● ●</div>
+                            <div class="dice-face" data-value="5">● ● ● ● ●</div>
+                            <div class="dice-face" data-value="6">● ● ● ● ● ●</div>
+                        </div>
+                        <div class="dice" id="dice3">
+                            <div class="dice-face active" data-value="1">●</div>
+                            <div class="dice-face" data-value="2">● ●</div>
+                            <div class="dice-face" data-value="3">● ● ●</div>
+                            <div class="dice-face" data-value="4">● ● ● ●</div>
+                            <div class="dice-face" data-value="5">● ● ● ● ●</div>
+                            <div class="dice-face" data-value="6">● ● ● ● ● ●</div>
+                        </div>
+                    </div>
+                    <p style="text-align: center; font-size: 1.1em; margin-top: 12px;">Tổng: <strong id="diceSum" style="color: #667eea; font-size: 1.3em;">-</strong></p>
+                </div>
+
+                <div class="tixiu-result" id="tixiuResult">👀 Chờ bạn chọn...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang Quản lý Khách hàng (Chỉ Admin) -->
+    <div class="customer-page" id="customerPage" style="display: none;">
+        <div class="customer-container">
+            <div class="customer-header">
+                <h1>👥 Quản Lý Khách Hàng 👥</h1>
+                <button class="back-btn" onclick="hideCustomers()">← Quay Lại</button>
+            </div>
+            
+            <div class="customer-list">
+                <table class="customer-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên Khách Hàng</th>
+                            <th>Email</th>
+                            <th>Số Điện Thoại</th>
+                            <th>Địa Chỉ</th>
+                            <th>Tổng Đơn Hàng</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody">
+                        <!-- Dữ liệu khách hàng sẽ được thêm tại đây -->
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -167,7 +269,7 @@
             </div>
 
             <div class="wishes">
-                <div class="wish-item" onclick="showComingSoon()">
+                <div class="wish-item" onclick="showTixiu()">
                     <span class="emoji">🎮</span>
                     <p>Tài Xĩu fifai</p>
                 </div>
@@ -183,6 +285,10 @@
                     <span class="emoji">🎰</span>
                     <p>Xổ số mùng 1</p>
                 </div>
+                <div class="wish-item" id="adminWishItem" style="display: none;" onclick="showCustomers()">
+                    <span class="emoji">👥</span>
+                    <p>Quản lý khách hàng</p>
+                </div>
             </div>
 
             <button class="celebration-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Đêm 29 ta lại gặp nhau</button>
@@ -192,12 +298,8 @@
     </div>
 
     <script>
-        // Khởi tạo danh sách người dùng
-        function initUsers() {
-            if (!localStorage.getItem('users')) {
-                localStorage.setItem('users', JSON.stringify([]));
-            }
-        }
+        // API base URL
+        const API_BASE = 'http://localhost:3000/api';
 
         // Chuyển đến trang đăng nhập
         function goToLogin(event) {
@@ -217,14 +319,17 @@
             document.getElementById('registerMessage').textContent = '';
         }
 
-        // Xử lý đăng ký
-        function handleRegister(event) {
+        // Xử lý đăng ký (gọi API)
+        async function handleRegister(event) {
             event.preventDefault();
             const name = document.getElementById('registerName').value;
             const email = document.getElementById('registerEmail').value;
             const password = document.getElementById('registerPassword').value;
             const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
             const messageEl = document.getElementById('registerMessage');
+
+            // Vai trò mặc định khi đăng ký là 'staff'
+            const role = 'staff';
 
             // Kiểm tra mật khẩu
             if (password !== passwordConfirm) {
@@ -233,64 +338,73 @@
                 return;
             }
 
-            // Kiểm tra email đã tồn tại
-            const users = JSON.parse(localStorage.getItem('users') || '[]');
-            if (users.some(u => u.email === email)) {
-                messageEl.textContent = '❌ Email này đã được đăng ký!';
+            try {
+                const res = await fetch(`${API_BASE}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, role })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Đăng ký thất bại');
+
+                messageEl.textContent = '✅ Đăng ký thành công! Chuyển sang đăng nhập...';
+                messageEl.style.color = '#51cf66';
+                document.getElementById('registerForm').reset();
+                setTimeout(() => goToLogin({ preventDefault: () => {} }), 1200);
+            } catch (err) {
+                messageEl.textContent = '❌ ' + err.message;
                 messageEl.style.color = '#ff6b6b';
-                return;
             }
-
-            // Lưu người dùng mới
-            users.push({ name, email, password });
-            localStorage.setItem('users', JSON.stringify(users));
-
-            messageEl.textContent = '✅ Đăng ký thành công! Chuyển sang đăng nhập...';
-            messageEl.style.color = '#51cf66';
-
-            // Reset form
-            document.getElementById('registerForm').reset();
-
-            // Chuyển sang trang đăng nhập sau 1.5 giây
-            setTimeout(() => {
-                goToLogin({ preventDefault: () => {} });
-            }, 1500);
         }
 
-        // Xử lý đăng nhập
-        function handleLogin(event) {
+        // Xử lý đăng nhập (gọi API)
+        async function handleLogin(event) {
             event.preventDefault();
             const email = document.getElementById('loginEmail').value;
             const password = document.getElementById('loginPassword').value;
             const messageEl = document.getElementById('loginMessage');
 
-            // Tìm người dùng
-            const users = JSON.parse(localStorage.getItem('users') || '[]');
-            const user = users.find(u => u.email === email && u.password === password);
+            try {
+                const res = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Đăng nhập thất bại');
 
-            if (!user) {
-                messageEl.textContent = '❌ Email hoặc mật khẩu không đúng!';
+                // Lưu token và thông tin người dùng
+                localStorage.setItem('authToken', data.token);
+                localStorage.setItem('userName', data.user.name);
+                localStorage.setItem('userEmail', data.user.email);
+                localStorage.setItem('userRole', data.user.role);
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                // Lưu initialPoints nếu có
+                const initialPoints = data.user.initialPoints || data.initialPoints;
+                if (initialPoints) {
+                    localStorage.setItem(`points_${data.user.email}`, String(initialPoints));
+                }
+
+                messageEl.textContent = '✅ Đăng nhập thành công!';
+                messageEl.style.color = '#51cf66';
+
+                // Ẩn trang đăng nhập, hiển thị trang chính
+                setTimeout(() => {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('registerPage').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                    document.getElementById('guestName').textContent = data.user.name;
+                    if (data.user.role === 'admin') document.getElementById('adminWishItem').style.display = 'flex';
+                    // Init tixiu points với initialPoints nếu có
+                    initTixiuPoints(data.user.email, initialPoints);
+                    startCountdown();
+                    createSnowflakes();
+                }, 800);
+            } catch (err) {
+                messageEl.textContent = '❌ ' + err.message;
                 messageEl.style.color = '#ff6b6b';
-                return;
             }
-
-            // Đăng nhập thành công
-            localStorage.setItem('userName', user.name);
-            localStorage.setItem('userEmail', email);
-            localStorage.setItem('isLoggedIn', 'true');
-
-            messageEl.textContent = '✅ Đăng nhập thành công!';
-            messageEl.style.color = '#51cf66';
-
-            // Ẩn trang đăng nhập, hiển thị trang chính
-            setTimeout(() => {
-                document.getElementById('loginPage').style.display = 'none';
-                document.getElementById('registerPage').style.display = 'none';
-                document.getElementById('mainContent').style.display = 'block';
-                document.getElementById('guestName').textContent = user.name;
-                startCountdown();
-                createSnowflakes();
-            }, 800);
         }
 
         // Xử lý thoát
@@ -299,6 +413,8 @@
                 localStorage.removeItem('isLoggedIn');
                 localStorage.removeItem('userName');
                 localStorage.removeItem('userEmail');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('authToken');
                 location.reload();
             }
         }
@@ -413,6 +529,181 @@
             }, 1000);
         }
 
+        // Hiển thị trang Quản lý Khách hàng (Chỉ Admin) - lấy từ API
+        async function showCustomers() {
+            const userRole = localStorage.getItem('userRole');
+            const token = localStorage.getItem('authToken');
+            if (userRole !== 'admin') {
+                alert('❌ Bạn không có quyền truy cập tính năng này!');
+                return;
+            }
+
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('customerPage').style.display = 'flex';
+            try {
+                const res = await fetch(`${API_BASE}/customers`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.error || 'Không thể tải dữ liệu');
+                }
+                const data = await res.json();
+                renderCustomers(data.customers || []);
+            } catch (err) {
+                alert('Lỗi: ' + err.message);
+            }
+        }
+
+        // Ẩn trang Quản lý Khách hàng
+        function hideCustomers() {
+            document.getElementById('customerPage').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+        }
+
+        // Render dữ liệu khách hàng vào bảng
+        function renderCustomers(customers) {
+            const tbody = document.getElementById('customerTableBody');
+            tbody.innerHTML = '';
+            customers.forEach((customer, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${customer.name}</td>
+                    <td>${customer.email}</td>
+                    <td>${customer.phone || ''}</td>
+                    <td>${customer.address || ''}</td>
+                    <td>${customer.orders || 0}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // ======= TÍNH NĂNG TÀI XỈU ======
+        function getUserKey() {
+            return localStorage.getItem('userEmail') || localStorage.getItem('userName') || 'guest';
+        }
+
+        function initTixiuPoints(email, initialPoints) {
+            const key = `points_${email || getUserKey()}`;
+            const defaultPoints = initialPoints || 100; // nếu có initialPoints từ server thì dùng, không thì 100
+            if (!localStorage.getItem(key)) localStorage.setItem(key, String(defaultPoints));
+            if (!localStorage.getItem('housePoints')) localStorage.setItem('housePoints', '0');
+            // init win counter
+            const winKey = `tixiu_wins_${email || getUserKey()}`;
+            if (!localStorage.getItem(winKey)) localStorage.setItem(winKey, '0');
+        }
+
+        function updateTixiuUI() {
+            const email = getUserKey();
+            const points = Number(localStorage.getItem(`points_${email}`) || 0);
+            const house = Number(localStorage.getItem('housePoints') || 0);
+            document.getElementById('tixiuPoints').textContent = points;
+            document.getElementById('housePoints').textContent = house;
+        }
+
+        function setBet(v) { document.getElementById('customBet').value = v; }
+
+        function showTixiu() {
+            const token = localStorage.getItem('authToken');
+            if (!token) { alert('Vui lòng đăng nhập để chơi'); return; }
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('tixiuPage').style.display = 'flex';
+            const email = getUserKey();
+            initTixiuPoints(email);
+            updateTixiuUI();
+            document.getElementById('tixiuResult').textContent = '';
+        }
+
+        function hideTixiu() {
+            document.getElementById('tixiuPage').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+        }
+
+        function playTixiu(choice) {
+            const email = getUserKey();
+            const bet = Math.max(1, Number(document.getElementById('customBet').value || 1));
+            const key = `points_${email}`;
+            let points = Number(localStorage.getItem(key) || 0);
+
+            if (bet > points) { alert('❌ Không đủ điểm để đặt cược'); return; }
+
+            // Roll dice with animation
+            const diceElements = [
+                document.getElementById('dice1'),
+                document.getElementById('dice2'),
+                document.getElementById('dice3')
+            ];
+
+            // Add rolling animation
+            diceElements.forEach(d => d.classList.add('rolling'));
+
+            // Simulate rolling for 0.8s, then calculate result
+            setTimeout(() => {
+                // Roll 3 dice (1-6)
+                const roll1 = Math.floor(Math.random() * 6) + 1;
+                const roll2 = Math.floor(Math.random() * 6) + 1;
+                const roll3 = Math.floor(Math.random() * 6) + 1;
+                const sum = roll1 + roll2 + roll3;
+
+                // Update dice display
+                updateDiceDisplay(0, roll1);
+                updateDiceDisplay(1, roll2);
+                updateDiceDisplay(2, roll3);
+                document.getElementById('diceSum').textContent = sum;
+
+                // Determine outcome: player wins first 3 times (rigged)
+                const winKey = `tixiu_wins_${email}`;
+                let wins = Number(localStorage.getItem(winKey) || 0);
+                let playerWins = false;
+
+                if (wins < 3) {
+                    // First 3 wins are guaranteed
+                    playerWins = true;
+                } else {
+                    // After that, determine based on actual dice
+                    // (In a real game, but for fairness let's also rig this based on sum)
+                    playerWins = false;
+                }
+
+                // Determine if result is naturally Tài (>=12) or Xỉu (<=11)
+                const actualResult = sum >= 12 ? 'tai' : 'xiu';
+
+                const resultEl = document.getElementById('tixiuResult');
+
+                if (playerWins) {
+                    // player gains bet amount
+                    points += bet;
+                    wins += 1;
+                    localStorage.setItem(winKey, String(wins));
+                    localStorage.setItem(key, String(points));
+                    resultEl.innerHTML = `✨ Bạn đặt: <strong style="font-size:1.1em;color:#667eea;">${choice === 'tai' ? '🍀 TÀI' : '⭐ XỈU'}</strong> ✨<br>Kết quả: <strong style="font-size:1.2em;color:#ffc107;">${sum}</strong><br><strong style="color: #28a745; font-size: 1.15em;">🎉 THẮNG! 🎉</strong><br>+<strong style="color:#667eea;">${bet}</strong> điểm (Chuỗi: ${wins}/3)`;
+                    resultEl.style.background = 'linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%)';
+                    resultEl.style.borderColor = 'rgba(40, 167, 69, 0.4)';
+                } else {
+                    // house wins, player loses bet
+                    points -= bet;
+                    localStorage.setItem(key, String(points));
+                    const house = Number(localStorage.getItem('housePoints') || 0) + bet;
+                    localStorage.setItem('housePoints', String(house));
+                    resultEl.innerHTML = `❌ Bạn đặt: <strong style="font-size:1.1em;color:#f5576c;">${choice === 'tai' ? '🍀 TÀI' : '⭐ XỈU'}</strong> ❌<br>Kết quả: <strong style="font-size:1.2em;color:#ffc107;">${sum}</strong><br><strong style="color: #dc3545; font-size: 1.15em;">😢 THUA! 😢</strong><br>-<strong style="color:#f5576c;">${bet}</strong> điểm`;
+                    resultEl.style.background = 'linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%)';
+                    resultEl.style.borderColor = 'rgba(220, 53, 69, 0.4)';
+                }
+
+                updateTixiuUI();
+                // Remove rolling animation
+                diceElements.forEach(d => d.classList.remove('rolling'));
+            }, 800);
+        }
+
+        function updateDiceDisplay(diceIndex, value) {
+            const diceEl = document.getElementById(`dice${diceIndex + 1}`);
+            const faces = diceEl.querySelectorAll('.dice-face');
+            faces.forEach(f => f.classList.remove('active'));
+            if (faces[value - 1]) faces[value - 1].classList.add('active');
+        }
+
         // Tạo hoa mai rơi
         function createSnowflakes() {
             const container = document.getElementById('snowflakes');
@@ -482,23 +773,37 @@
             }, 2000);
         }
 
-        // Kiểm tra nếu đã đăng nhập trước đó
-        window.addEventListener('load', function() {
-            initUsers();
-            
-            if (localStorage.getItem('isLoggedIn') === 'true') {
-                const name = localStorage.getItem('userName');
-                document.getElementById('loginPage').style.display = 'none';
-                document.getElementById('registerPage').style.display = 'none';
-                document.getElementById('mainContent').style.display = 'block';
-                document.getElementById('guestName').textContent = name;
-                startCountdown();
-                createSnowflakes();
-            } else {
-                // Hiện trang đăng ký
-                document.getElementById('registerPage').style.display = 'block';
-                document.getElementById('loginPage').style.display = 'none';
+        // Kiểm tra nếu đã đăng nhập trước đó (dựa vào token)
+        window.addEventListener('load', async function() {
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                try {
+                    const res = await fetch(`${API_BASE}/me`, { headers: { 'Authorization': 'Bearer ' + token } });
+                    if (!res.ok) throw new Error('Không thể xác thực');
+                    const data = await res.json();
+                    const name = data.user.name || localStorage.getItem('userName');
+                    const role = data.user.role || localStorage.getItem('userRole');
+
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('registerPage').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                    document.getElementById('guestName').textContent = name;
+                    if (role === 'admin') document.getElementById('adminWishItem').style.display = 'flex';
+                    // Khởi tạo điểm may mắn cho người dùng nếu chưa có
+                    initTixiuPoints(data.user.email);
+                    startCountdown();
+                    createSnowflakes();
+                    return;
+                } catch (err) {
+                    // token không hợp lệ -> xóa
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('isLoggedIn');
+                }
             }
+
+            // Mặc định show trang đăng ký
+            document.getElementById('registerPage').style.display = 'block';
+            document.getElementById('loginPage').style.display = 'none';
         });
     </script>
 </body>
